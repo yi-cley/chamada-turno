@@ -12,58 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chamada">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-[hidden]{display:none!important}
-body{padding-top:max(24px,env(safe-area-inset-top,0px))!important;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))!important}
-.instalar{display:grid;gap:8px;background:#e7f2fb;border:1px solid #b9d8f0;border-radius:6px;padding:12px}
-.instalar p{margin:0;color:#1d3b55}
-.b-dark{background:var(--btn-dark)}
-/* Layout: fundo azul com curvas, cartão branco central no estilo do sistema interno (Abrir OS) */
-:root{
-  --blue1:#0b8fcb; --blue2:#005a8f; --card:#ffffff; --ink:#2b2b2b; --label:#4a4a4a;
-  --field:#e8e8ed; --line:#c9c9cf; --btn-blue:#0d7bff; --btn-gray:#6c757d; --btn-dark:#343a40; --btn-red:#dc3545;
-  --prev:#f3f6f9; --font:Arial, Helvetica, "Segoe UI", sans-serif; color-scheme:light;
-}
-*{box-sizing:border-box}
-html,body{min-height:100%}
-body{margin:0;font-family:var(--font);color:var(--ink);font-size:17px;
-  background:linear-gradient(135deg,var(--blue1) 0%,#0a73ab 50%,var(--blue2) 100%) fixed;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:24px 32px}
-.bgcurves{position:fixed;inset:0;pointer-events:none;z-index:0}
-.card{position:relative;z-index:1;max-width:460px;margin:0 auto;background:var(--card);border-radius:10px;
-  padding:28px 22px 24px;display:grid;gap:16px;box-shadow:0 8px 30px rgba(0,30,60,.25)}
-h1{margin:0 0 4px;text-align:center;font-size:1.6rem;font-weight:700}
-.grp{display:grid;gap:6px;min-width:0}
-.grp>span,.grp>label{font-weight:700;color:var(--label)}
-select,input[type=text],input[type=date]{font:inherit;font-size:1rem;width:100%;min-width:0;padding:12px 10px;
-  background:var(--field);border:1px solid var(--line);border-radius:4px;color:#111;min-height:48px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-hr{border:0;border-top:1px solid #e2e2e6;margin:4px 0}
-.num{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
-.num b{color:var(--label);font-size:1.05rem}
-.step{display:flex;gap:6px}
-.step button{width:48px;height:48px;border:1px solid var(--line);border-radius:4px;background:var(--field);
-  font-size:1.5rem;font-weight:700;color:#222;cursor:pointer}
-.step input{width:70px;height:48px;text-align:center;font:inherit;font-size:1.3rem;font-weight:700;
-  background:#fff;border:1px solid var(--line);border-radius:4px;font-variant-numeric:tabular-nums}
-.aus{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
-.aus .grp>label{font-size:.9rem}
-.del{height:48px;padding:0 12px;border:0;border-radius:4px;background:var(--btn-red);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.add{min-height:48px;border:1px dashed var(--btn-blue);background:#fff;color:var(--btn-blue);border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
-.hint{margin:0;color:#6b6b6b;font-size:.95rem}
-pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:1rem;line-height:1.45;
-  background:var(--prev);border:1px solid var(--line);border-radius:4px;padding:12px}
-.err{margin:0;color:var(--btn-red);font-weight:700}
-.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-.btn{min-height:52px;border:0;border-radius:4px;color:#fff;font:inherit;font-size:1rem;cursor:pointer;padding:0 6px}
-.b-blue{background:var(--btn-blue)} .b-gray{background:var(--btn-gray)} .b-red{background:var(--btn-red)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
-.toast{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));
-  background:var(--btn-dark);color:#fff;padding:12px 18px;border-radius:6px;font-weight:700;max-width:calc(100% - 32px);text-align:center}
-.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media (max-width:380px){.aus{grid-template-columns:1fr 1fr}.aus .del{grid-column:1/-1}}
-</style>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/app.js" defer></script>
+
 </head>
 <body>
 
@@ -97,11 +48,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <div class="grp"><label for="data">Data:</label><input type="date" id="data"></div>
 
   <hr>
-  <div id="nums" style="display:grid;gap:10px"></div>
+  <div id="nums" class="pilha"></div>
 
   <hr>
   <div class="grp"><span>Quem faltou (opcional):</span></div>
-  <div id="lista" style="display:grid;gap:10px"></div>
+  <div id="lista" class="pilha"></div>
   <button class="add" id="addAus" type="button">+ Adicionar matrícula</button>
 
   <hr>
@@ -116,105 +67,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
   <div class="confirm" id="confLimpar" hidden>
     <span>Apagar os números e as matrículas?</span>
-    <button class="btn b-red" id="simLimpar" type="button" style="min-height:44px;padding:0 14px">Sim, limpar</button>
-    <button class="btn b-gray" id="naoLimpar" type="button" style="min-height:44px;padding:0 14px">Não</button>
+    <button class="btn b-red btn-sm" id="simLimpar" type="button">Sim, limpar</button>
+    <button class="btn b-gray btn-sm" id="naoLimpar" type="button">Não</button>
   </div>
 </main>
 <div class="toast" id="toast" hidden></div>
-<textarea id="fb" style="position:fixed;left:-9999px;top:0" aria-hidden="true" tabindex="-1"></textarea>
-
-<script>
-window.addEventListener("error",function(e){var b=document.getElementById("erroJS");if(b){b.hidden=false;b.textContent="Erro na página: "+(e.message||"desconhecido")+" (linha "+(e.lineno||"?")+"). Mande um print disto para o suporte."}});
-(function(){
-"use strict";
-
-/* ======== CONFIGURAÇÃO (edite aqui) ======== */
-const SETORES  = ["Embalagem","Fiação","Preparação"];
-const UNIDADES = ["1","2"];
-const TURNOS   = ["A","B","C"];
-const MOTIVOS  = ["injustificado","atestado","declaração","outro"];
-/* =========================================== */
-
-const $=id=>document.getElementById(id);
-const CAMPOS=[["operadores","Operadores","operador","operadores"],["treinandos","Treinandos","treinando","treinandos"],
-  ["ferias","Férias","férias","férias"],["aprendizes","Aprendizes","aprendiz","aprendizes"],["ausencias","Ausências","ausência","ausências"]];
-const st={n:{operadores:0,treinandos:0,ferias:0,aprendizes:0,ausencias:0},aus:[]};
-
-function fill(sel,arr){arr.forEach(v=>{const o=document.createElement("option");o.value=o.textContent=v;sel.appendChild(o)})}
-fill($("setor"),SETORES);fill($("unidade"),UNIDADES);fill($("turno"),TURNOS);
-
-function hoje(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function ddmm(iso){if(!iso)return"";const[a,m,d]=iso.split("-");return d+"/"+m}
-function save(){}
-function load(){$("setor").value="";$("unidade").value="";$("turno").value=""}
-
-function renderNums(){const box=$("nums");box.innerHTML="";CAMPOS.forEach(([k,l])=>{
-  const r=document.createElement("div");r.className="num";
-  r.innerHTML=`<b>${l}</b><div class="step"><button type="button" aria-label="Diminuir ${l}">−</button>
-    <input id="n-${k}" inputmode="numeric" aria-label="${l}" value="${st.n[k]}"><button type="button" aria-label="Aumentar ${l}">+</button></div>`;
-  const[m,i,p]=r.querySelectorAll("button,input");const set=v=>{st.n[k]=Math.max(0,v|0);i.value=st.n[k];gerar()};
-  m.onclick=()=>set(st.n[k]-1);p.onclick=()=>set(st.n[k]+1);i.onfocus=()=>i.select();
-  i.oninput=()=>{const v=parseInt(i.value.replace(/\D/g,""),10);st.n[k]=isNaN(v)?0:v;gerar()};box.appendChild(r)})}
-
-function renderLista(){const box=$("lista");box.innerHTML="";
-  if(!st.aus.length)box.innerHTML='<p class="hint">Nenhuma matrícula. Se não houve falta, pode deixar assim.</p>';
-  st.aus.forEach((a,idx)=>{const d=document.createElement("div");d.style.display="grid";d.style.gap="8px";
-    d.innerHTML=`<div class="aus"><div class="grp"><label for="mat-${idx}">Matrícula</label>
-      <input type="text" inputmode="numeric" id="mat-${idx}" value="${a.mat}" placeholder="000000" autocomplete="off"></div>
-      <div class="grp"><label for="mot-${idx}">Motivo</label><select id="mot-${idx}"><option value="">Selecione</option></select></div>
-      <button class="del" type="button" aria-label="Remover matrícula">Remover</button></div>
-      <input type="text" id="outro-${idx}" placeholder="Escreva o motivo" value="${a.outro}" ${a.mot==="outro"?"":"hidden"}>`;
-    const s=d.querySelector("select");fill(s,MOTIVOS);s.value=a.mot;
-    s.onchange=()=>{a.mot=s.value;renderLista();gerar();if(a.mot==="outro")$("outro-"+idx).focus()};
-    d.querySelector("#mat-"+idx).oninput=e=>{a.mat=e.target.value.replace(/\D/g,"");e.target.value=a.mat;gerar()};
-    d.querySelector("#outro-"+idx).oninput=e=>{a.outro=e.target.value;gerar()};
-    d.querySelector(".del").onclick=()=>{st.aus.splice(idx,1);renderLista();gerar()};box.appendChild(d)})}
-
-function linha(n,s,p){return n+" "+(n===1?s:p)}
-function texto(){const n=st.n;
-  let t=`${$("setor").value} ${$("unidade").value} ${$("turno").value} ${ddmm($("data").value)}`.replace(/\s+/g," ").trim()+"\n";
-  CAMPOS.slice(0,4).forEach(([k,,s,p])=>t+=linha(n[k],s,p)+"\n");
-  t+="\n"+linha(n.ausencias,"ausência","ausências");
-  st.aus.filter(a=>a.mat).forEach(a=>{const m=a.mot==="outro"?(a.outro.trim()||"outro"):(a.mot||"sem motivo");t+=`\n${a.mat} - ${m}`});
-  return t}
-
-function gerar(){$("preview").textContent=texto();
-  const f=[];if(!$("setor").value)f.push("setor");if(!$("unidade").value)f.push("unidade");if(!$("turno").value)f.push("turno");
-  $("aviso").hidden=!f.length;$("aviso").textContent="Falta escolher: "+f.join(", ")+"."}
-
-function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
-function copiar(msg){const txt=texto();const fb=()=>{const a=$("fb");a.value=txt;a.select();
-    try{document.execCommand("copy");toast(msg)}catch(e){toast("Não deu para copiar. Segure o texto da mensagem.")}};
-  try{navigator.clipboard.writeText(txt).then(()=>toast(msg),fb)}catch(e){fb()}}
-
-$("copiar").onclick=()=>copiar("Mensagem copiada. Cole no grupo.");
-$("enviar").onclick=()=>{
-  {const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(texto());a.target="_blank";a.rel="noopener";
-    document.body.appendChild(a);a.click();a.remove()}};
-$("limpar").onclick=()=>{$("confLimpar").hidden=false};
-$("naoLimpar").onclick=()=>{$("confLimpar").hidden=true};
-$("simLimpar").onclick=()=>{Object.keys(st.n).forEach(k=>st.n[k]=0);st.aus=[];$("data").value=hoje();
-  renderNums();renderLista();gerar();$("confLimpar").hidden=true;toast("Tudo limpo.")};
-$("addAus").onclick=()=>{st.aus.push({mat:"",mot:"",outro:""});
-  if(st.n.ausencias<st.aus.length){st.n.ausencias=st.aus.length;$("n-ausencias").value=st.n.ausencias}
-  renderLista();gerar();$("mat-"+(st.aus.length-1)).focus()};
-["setor","unidade","turno"].forEach(id=>$(id).addEventListener("change",()=>{save();gerar()}));
-$("data").addEventListener("input",gerar);
-
-$("data").value=hoje();load();renderNums();renderLista();gerar();
-
-/* ======== APP INSTALÁVEL ======== */
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
-const instalado=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-let pedidoInstalar=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedidoInstalar=e;if(!instalado)$("boxInstalar").hidden=false});
-$("btnInstalar").onclick=async()=>{if(!pedidoInstalar)return;pedidoInstalar.prompt();
-  const r=await pedidoInstalar.userChoice;pedidoInstalar=null;$("boxInstalar").hidden=true;
-  if(r.outcome==="accepted")toast("App instalado! Procure o ícone Chamada na tela inicial.")};
-window.addEventListener("appinstalled",()=>{$("boxInstalar").hidden=true});
-const ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if(ehIOS&&!instalado)$("boxIOS").hidden=false;
-})();
-</script>
+<textarea id="fb" class="fora" aria-hidden="true" tabindex="-1"></textarea>
 </body>
 </html>
