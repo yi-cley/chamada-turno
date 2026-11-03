@@ -1,6 +1,6 @@
 // Guarda os arquivos do app para abrir rápido e funcionar sem internet.
 // Ao mudar o app, troque o número da versão abaixo (v1 -> v2) para os celulares atualizarem.
-const CACHE = "chamada-v2";
+const CACHE = "chamada-v3";
 const ARQUIVOS = ["/", "/index.html", "/css/style.css", "/js/app.js", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", e => {
