@@ -6,7 +6,7 @@ window.addEventListener("error",function(e){var b=document.getElementById("erroJ
 const SETORES  = ["Embalagem","Fiação","Preparação"];
 const UNIDADES = ["1","2"];
 const TURNOS   = ["A","B","C"];
-const MOTIVOS  = ["injustificado","atestado","declaração","outro"];
+const MOTIVOS  = ["injustificado","atestado","declaração","não assinou a folha de extra","assinou mas não veio","outro"];
 /* =========================================== */
 
 const $=id=>document.getElementById(id);
